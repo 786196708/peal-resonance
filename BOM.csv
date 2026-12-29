@@ -1,0 +1,14 @@
+ID,类别,项目,关系,交付内容或位置,来源及版本,依据,署名或边界
+A01,自产,角色与武器,本题原创,01_project/Peal.blend,守钟人、服饰、双鱼饰件、重锤,集合 11 和骨架 Toll,按 RIGHTS.md 与订单处理，无另加署名
+A02,自产,环境、材质、模型与灯光,本题原创,01_project/Peal.blend,钟楼、露台、栏柱、钟面和地砖,集合 31 至 34、42，世界 Blue hour,无贴图包、HDRI 或外购资产
+A03,自产,动作与蒙皮,本题原创,01_project/Peal.blend,关键帧及绑定，未导入动捕,Toll 动作、23 骨及三件蒙皮，见 verify.py,没有第三方动作或表演授权
+A04,自产,技能与镜头,本题原创,01_project/Peal.blend,集合 21、51,Resonance 节点与五个机位，见 shotlist.csv,无外部效果预设
+A05,自产,画面、视频和测量,来自本工程,04_render、07_output、08_preview,Cycles 输出，按 24 fps 组装,帧号与像素摘要见对照表,无音乐、配音或现成画面
+A06,自产,查阅页、组片和验证代码,本题制作,05_edit、08_preview、verify.py,自编脚本与自绘联系表字模,HTML 页使用本机字体回退,无打包字体或脚本库
+T00,第三方素材,现成模型、纹理、动捕、字体、插件、视频、声音,没有引入,无,无,不需要素材购买凭证,无
+T01,制作工具,Blender 5.3.0,仅外部运行,没有附程序或分发源代码,https://www.blender.org/about/license/,本机 Blender 构建 02f0899d78e3，copyright.txt 明示 GNU GPL 2 或以后版本,软件权利归原权利人
+T02,制作工具,FFmpeg 9.0.2 essentials，含 libx264,仅命令行组片,没有附可执行文件,https://ffmpeg.org/legal.html,本机 ffmpeg -L 返回 GNU GPL 3 或以后版本,工具按各自许可使用
+T03,检查工具,ffprobe N-114828-g1f265aa91d,仅命令行检查,未附程序,https://ffmpeg.org/ffprobe.html,本机 ffprobe -L 返回 GNU GPL 3 或以后版本,工具按各自许可使用
+T04,脚本运行,Python 3.13.17,标准库，外部运行,未附运行时,https://docs.python.org/3/license.html,Python 安装包 LICENSE.txt,组片与媒体复核不需额外 Python 包
+T05,创作辅助,OpenAI Codex,生成与核对程序及文字,只交付本项目成果,https://openai.com/policies/terms-of-use/,工具使用条款，详见 RIGHTS.md,未附模型、服务、凭证或账户
+T06,检查辅助,Gemini,静态审阅,未分发模型、输出报告、访问路径或软件,https://policies.google.com/terms,不作为影片素材提供,工作意见不构成另行转授的模型
