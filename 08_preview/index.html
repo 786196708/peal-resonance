@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>余震 · PEAL / 镜头核对</title>
+<style>
+:root{color-scheme:dark;--bg:#091220;--l1:#101f31;--line:#28384c;--fg:#ecf0f2;--sub:#97adc4;--warm:#ffc17c;--aqua:#89eafa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main,header,footer{width:min(94%,1480px);margin:auto}
+header,footer,.tools,.bar,.head,.readout,.slider,.caption,nav,.mode{display:flex;gap:12px;align-items:center}
+header{padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+h1{font-size:26px;letter-spacing:.08em;margin:0}h1 span{font:600 14px ui-monospace,Consolas,monospace;color:var(--warm);letter-spacing:.25em}
+header aside{margin-left:auto;text-align:right;color:var(--sub);font-size:13px}
+a,button{font:inherit;color:var(--fg);cursor:pointer}
+a{color:var(--aqua);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#fff}
+button{padding:8px 14px;background:transparent;border:1px solid var(--line);border-radius:7px;font-weight:600}
+button:hover{border-color:var(--aqua);background:#182e44}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--aqua);outline-offset:4px}
+button[aria-pressed=true]{background:var(--warm);color:var(--bg);border-color:var(--warm)}
+.content{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,25%);gap:26px}
+.head{justify-content:space-between;margin:0 0 14px;flex-wrap:wrap}
+.mode{gap:6px}
+.readout{font:600 16px ui-monospace,Consolas,monospace;color:var(--sub)}
+#at{color:var(--aqua);font-size:19px;min-width:4em}
+.frame{position:relative;aspect-ratio:16 / 9;background:#050911;overflow:hidden;border-radius:12px}
+.frame video,.frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.frame img{pointer-events:none}
+[hidden]{display:none!important}
+#cut{height:100%;width:2px;position:absolute;background:var(--warm);left:50%;top:0}
+#fault{position:absolute;inset:auto 5% 16%;border-radius:6px;padding:12px;background:#351d1b;color:#ffe2d0}
+.bar{margin-top:14px}.bar button{font-size:13px;white-space:nowrap}
+input[type=range]{accent-color:var(--aqua);width:100%;cursor:pointer;min-width:40px;margin:0}
+.slider{margin-top:14px;color:var(--warm);font-size:13px;white-space:nowrap}
+.slider input{accent-color:var(--warm)}
+.caption{margin:12px 0 20px;align-items:baseline;flex-wrap:wrap;gap:6px 20px}
+.caption b{color:var(--aqua)}
+.caption a{margin-left:auto}
+#snap{margin:4px 0 16px;flex-wrap:wrap;gap:7px}
+#snap button{border-radius:20px;font-size:13px;color:#d4e1ec;padding:6px 12px}
+#snap button[aria-pressed=true]{background:#264049;color:var(--aqua);border-color:#416567}
+.side h2{font-size:15px;margin:8px 0 19px;display:flex;justify-content:space-between;align-items:baseline}
+.side h2 span{font-size:13px;font-weight:500;color:var(--sub)}
+#shots{display:flex;flex-direction:column;gap:8px}
+.shot{text-align:left;padding:12px 15px;line-height:1.6;border:1px solid var(--line);border-radius:9px;background:var(--l1)}
+.shot.active{background:#183245;border-color:#79d6df}
+.shot button{padding:0;font-weight:700;text-align:left;border:none;width:100%}
+.shot button:hover{background:transparent;color:var(--aqua)}
+.shot code{color:var(--warm);font:600 14px Consolas,monospace;margin-right:9px}
+.shot .marks{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:6px;font-size:13px;color:var(--sub)}
+.shot a{text-decoration:none}
+.tools{font-size:13px;margin:18px 0;gap:9px 16px;flex-wrap:wrap}
+footer{margin-top:16px;border-top:1px solid var(--line);padding:17px 0 28px;color:var(--sub);font-size:13px;justify-content:space-between;align-items:flex-start}
+footer span{max-width:720px}
+@media(max-width:1000px){.content{grid-template-columns:1fr;gap:6px}#shots{display:grid;grid-template-columns:1fr 1fr}.side h2{margin:8px 0}.caption a{margin-left:0}}
+@media(max-width:620px){header{padding-block:14px;margin-bottom:16px}.mode{width:100%}.mode button{flex:1;font-size:13px;padding:7px 4px}.head{gap:5px}h1{font-size:19px}h1 span{display:block;font-size:10px}header aside{font-size:11px}.bar{gap:5px}.bar button{padding:6px 7px}#shots{grid-template-columns:1fr}.readout{font-size:13px}footer{flex-direction:column}.frame{border-radius:6px}}
+#intro{position:absolute;left:4%;bottom:6%;font-weight:700;box-shadow:0 3px 22px #08172980;background:#ffc17c;color:#061522;border:0;border-radius:24px;padding:10px 21px}#intro:hover{background:#fff0ce}
+</style>
+</head>
+<body>
+<header>
+<svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+<circle cx="26" cy="26" r="24" stroke="#ffc17c" stroke-width="1.5"/>
+<circle cx="26" cy="26" r="20" stroke="#ffc17c" stroke-width="3" stroke-dasharray="1.03 4.206"/>
+<path d="M16 14L26 26L32 9" stroke="#ffc17c" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="26" cy="26" r="4" fill="#89eafa"/>
+<ellipse cx="26" cy="32.5" rx="15" ry="5" stroke="#89eafa" stroke-width="1.6"/>
+</svg>
+<h1>余震 <span>PEAL</span></h1>
+<aside>重锤砸地 · 环形冲击波<br>12 秒　/　24 fps　/　1280 × 720　/　无声</aside>
+</header>
+<main>
+<div class="content"><section>
+<div class="head">
+<nav class="mode" aria-label="查看方式"><button id="movie" aria-pressed="true">成片</button><button id="still" aria-pressed="false">逐帧原图</button><button id="proof" aria-pressed="false">同帧对照</button></nav>
+<div class="readout"><span id="scene">SH01</span><span id="at">F001</span><span id="stamp">0.000 s</span></div>
+</div>
+<div class="frame">
+<video id="screen" controls playsinline muted preload="metadata" poster="../04_render/SH01/Peal_0001.png" src="../07_output/Peal.mp4"></video>
+<img id="master" alt="正式序列" hidden>
+<img id="copy" alt="重新打开工程后渲染" hidden>
+<button type="button" id="intro">▶　播放整片</button>
+<div id="cut" hidden></div>
+<div id="fault" role="alert" hidden></div>
+</div>
+<label id="splitter" class="slider" hidden>左侧原图<input type="range" min="0" max="100" value="50" id="split" aria-label="分隔位置">右侧复渲</label>
+<div class="bar"><button id="prev">上一帧</button><input type="range" min="1" max="288" value="1" step="1" id="head" aria-label="查看帧号"><button id="next">下一帧</button></div>
+<div class="caption"><b id="phase"></b><span id="desc"></span><a id="full" href="../04_render/SH01/Peal_0001.png" target="_blank" rel="noopener">打开 16 位原图 ↗</a></div>
+<nav id="snap" aria-label="关键帧"></nav>
+</section>
+<aside class="side">
+<h2>镜头目录 <span>点镜名定位</span></h2><div id="shots"></div>
+<div class="tools"><a href="contact.png">全部联系表</a><a href="resonance.csv">逐帧测量</a><a href="match/comparison.csv">复渲读数</a><a href="../07_output/Peal.mp4">打开成片</a></div>
+</aside>
+</div>
+</main>
+<footer><span>逐帧模式直接读取原始 PNG。对照模式跳到本镜中帧，拖动竖线比较两次渲染。成片模式按播放键看片。精确帧号以 PNG 序列为准。</span><span>Blender 5.3.0　·　BA-224</span></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const at=$('at'),film=$('screen'),scrub=$('head'),master=$('master'),copy=$('copy')
+const cuts=[
+ [1,51,26,'守钟人','站稳，向后压低重心'],
+ [52,98,75,'举锤','将重锤提至头顶，加速下砸'],
+ [99,122,110,'击地','锤底触地，蓝环和暖环先后扩散'],
+ [123,176,149,'余震','俯视完整圆环和逐渐消退的刻度'],
+ [177,288,232,'收势','抬锤离地，回到身前']
+]
+const keys=[
+ [85,'举至高处'],[98,'落地前'],[99,'触发'],[105,'刻度'],
+ [107,'回波'],[118,'双环'],[139,'俯视'],[155,'熄灭'],[174,'离地']
+]
+const pad=(n,w=3)=>String(n).padStart(w,'0')
+const shot=f=>cuts.findIndex(c=>c[0]<=f&&c[1]>=f)
+const code=j=>'SH'+pad(j+1,2)
+const png=f=>'../04_render/'+code(shot(f))+'/Peal_'+pad(f,4)+'.png'
+const buttons=[],cards=[]
+let frame=110,mode='still',first=true,pending=null
+const safe=n=>Math.max(1, Math.min(288,Math.floor(n)))
+function note(msg){
+ $('fault').hidden=!msg
+ $('fault').textContent=msg
+}
+function render(f){
+ frame=safe(f)
+ const j=shot(frame),s=cuts[j]
+ at.textContent='F'+pad(frame)
+ $('scene').textContent=code(j)
+ $('stamp').textContent=((frame-1)/24).toFixed(3)+' s'
+ scrub.value=frame
+ $('full').href=png(frame)
+ $('phase').textContent=s[3]
+ $('desc').textContent=mode==='proof'?'本镜中帧 · 移动分隔线查看同一位置':s[4]
+ cards.forEach((node,i)=>node.classList.toggle('active',i===j))
+ buttons.forEach(([b,v])=>b.setAttribute('aria-pressed',String(v===frame)))
+ if(mode==='movie')return
+ const show=mode==='proof'
+ master.src=png(frame)
+ if(show)copy.src='match/'+code(j)+'_'+pad(frame,4)+'.png'
+}
+function go(pick,f,play=false){
+ note('')
+ f=safe(f)
+ if(pick==='proof')f=cuts[shot(f)][2]
+ if(pick!=='movie')film.pause()
+ mode=pick
+ $('intro').hidden=true
+ film.hidden=pick!=='movie'
+ master.hidden=pick==='movie'
+ for(const tag of ['cut','copy','splitter'])$(tag).hidden=pick!=='proof'
+ for(const tag of ['movie','still','proof'])$(tag).setAttribute('aria-pressed',String(tag===pick))
+ render(f)
+ pending=null
+ if(mode==='movie'){
+  if(film.error){note('无法载入成片。请查看解压目录，或直接用本机播放器看片。');return}
+  const seconds=(f-1+.1)/24
+  if(film.readyState)film.currentTime=seconds
+  else pending=seconds
+  if(play)film.play().catch(e=>{if(mode==='movie'&&e.name!=='AbortError')note('请按视频播放器的播放键。')})
+ }
+}
+function start(){
+ first=false
+ go('movie',1,true)
+}
+function paintSplit(){
+ const x=$('split').value+'%'
+ $('cut').style.left=x
+ copy.style.clipPath='inset(0 0 0 '+x+')'
+}
+$('split').oninput=paintSplit
+$('intro').onclick=start
+$('movie').onclick=()=>{if(first)start();else go('movie',frame===288?1:frame,true)}
+$('still').onclick=()=>{first=false;go('still',frame)}
+$('proof').onclick=()=>{first=false;go('proof',frame)}
+const step=to=>{first=false;go('still',to)}
+$('prev').onclick=()=>step(frame-1)
+$('next').onclick=()=>step(frame+1)
+scrub.oninput=()=>step(Number(scrub.value))
+film.onloadedmetadata=()=>{if(pending!==null){film.currentTime=pending;pending=null}}
+function update(){
+ if(mode!=='movie'||film.seeking||pending!==null)return
+ const f=film.ended?288:safe(film.currentTime*24+1.000001)
+ if(frame!==f)render(f)
+}
+function follow(){
+ update()
+ if(mode==='movie'&&!film.paused)requestAnimationFrame(follow)
+}
+film.onplay=follow
+film.onseeked=film.onpause=film.onended=film.ontimeupdate=update
+film.onerror=()=>{if(mode==='movie')note('成片读取失败。请确认 07_output 完整且浏览器支持 H.264。')}
+master.onerror=()=>{if(mode!=='movie')note('找不到逐帧 PNG。请先完整解压再打开查阅页。')}
+copy.onerror=()=>{if(mode==='proof')note('核对图未加载。请检查 match 文件夹。')}
+function element(tag,label='',parent){
+ const x=document.createElement(tag)
+ x.textContent=label
+ if(parent)parent.append(x)
+ return x
+}
+cuts.forEach(([a,z,m,title],j)=>{
+ const id=code(j),el=element('div','',$('shots'))
+ el.className='shot'
+ cards.push(el)
+ const seek=element('button','',el)
+ element('code',id,seek)
+ seek.append(title)
+ seek.onclick=()=>{first=false;go(mode,a,mode==='movie'&&!film.paused)}
+ const row=element('div','',el)
+ row.className='marks'
+ element('span','F'+pad(a)+' – '+pad(z),row)
+ element('a','小样 ↗',row).href='clips/'+id+'.mp4'
+ element('a','三帧图 ↗',row).href='sheets/'+id+'.png'
+})
+for(const [n,t]of keys){
+ const b=element('button','F'+pad(n)+' '+t,$('snap'))
+ b.onclick=()=>step(n)
+ buttons.push([b,n])
+}
+document.addEventListener('keydown',event=>{
+ if(event.altKey||event.metaKey||event.ctrlKey||['INPUT','VIDEO'].includes(event.target.tagName))return
+ if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+  event.preventDefault()
+  step(frame+(event.key==='ArrowLeft'?-1:1))
+ }
+})
+paintSplit()
+go('still',110)
+$('intro').hidden=false
+</script>
+</body></html>

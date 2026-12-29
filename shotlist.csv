@@ -1,0 +1,6 @@
+shot,first,last,frames,fps,duration_s,tc_in,tc_out_exclusive,middle,camera,action,movement,inspection,sequence,proxy,sheet,check
+SH01,1,51,51,24,2.125000,00:00:00:00,00:00:02:03,26,SH01 | The warden,守钟人压低重心，双手扣紧锤柄,由斜侧缓降，露出锤侧铜鱼与胸前小钟,双手握点，鞋底，锤底离地,04_render/SH01/Peal_%04d.png,08_preview/clips/SH01.mp4,08_preview/sheets/SH01.png,08_preview/match/SH01_0026.png
+SH02,52,98,47,24,1.958333,00:00:02:03,00:00:04:02,75,SH02 | Crown,蹬地挺身，提至头顶后加速下砸,低机位后退，跟随弧线向上再回落,F85 锤底高 2.92729 米，F98 无特效,04_render/SH02/Peal_%04d.png,08_preview/clips/SH02.mp4,08_preview/sheets/SH02.png,08_preview/match/SH02_0075.png
+SH03,99,122,24,24,1.000000,00:00:04:02,00:00:05:02,110,SH03 | Chime,锤底触地，石片和火星起跳，主环先行,紧贴落点，随光带向后让开,F99 蓝环起，F105 刻度起，F107 暖环起,04_render/SH03/Peal_%04d.png,08_preview/clips/SH03.mp4,08_preview/sheets/SH03.png,08_preview/match/SH03_0110.png
+SH04,123,176,54,24,2.250000,00:00:05:02,00:00:07:08,149,SH04 | Aftershock,双环扫过刻度盘，碎石先落，回波随后消退,升到高处，俯看同心扩散,F139 仍有双环，F155 已消隐，F174 锤底离地,04_render/SH04/Peal_%04d.png,08_preview/clips/SH04.mp4,08_preview/sheets/SH04.png,08_preview/match/SH04_0149.png
+SH05,177,288,112,24,4.666667,00:00:07:08,00:00:12:00,232,SH05 | Keeper of time,收锤回到身前，守钟人站直,从略高的三分之四侧面下降至低机位,手臂与锤柄跟随，收势无二次触发,04_render/SH05/Peal_%04d.png,08_preview/clips/SH05.mp4,08_preview/sheets/SH05.png,08_preview/match/SH05_0232.png
